@@ -575,14 +575,21 @@ addEventListener('pointerout',event=>{if(!event.relatedTarget) mouseX=mouseY=0;}
 let lastVideoTick=-1;
 function spatialFrame(now) {
   const enabled = motion && desktop.matches && !$('camera').classList.contains('expanded') && !$('device-dialog').open;
-  sceneX+=((enabled?mouseX:0)-sceneX)*.05;
-  sceneY+=((enabled?mouseY:0)-sceneY)*.05;
-  const windowStyle=$('dashboard').style;
-  windowStyle.setProperty('--rx',-sceneY*3+'deg');
-  windowStyle.setProperty('--ry',sceneX*4+'deg');
-  windowStyle.setProperty('--tx',-sceneX*14+'px');
-  windowStyle.setProperty('--ty',-sceneY*10+'px');
-  $('room').style.transform='scale(1.04) translate('+sceneX*18+'px,'+sceneY*12+'px)';
+  const targetX = enabled ? mouseX : 0;
+  const targetY = enabled ? mouseY : 0;
+  const easeTo = (current,target) => Math.abs(target-current)<.005 ? target : current+(target-current)*.05;
+  const nextX = easeTo(sceneX,targetX);
+  const nextY = easeTo(sceneY,targetY);
+  if (nextX!==sceneX || nextY!==sceneY) {
+    sceneX = nextX;
+    sceneY = nextY;
+    const windowStyle=$('dashboard').style;
+    windowStyle.setProperty('--rx',(-sceneY*3).toFixed(3)+'deg');
+    windowStyle.setProperty('--ry',(sceneX*4).toFixed(3)+'deg');
+    windowStyle.setProperty('--tx',(-sceneX*14).toFixed(3)+'px');
+    windowStyle.setProperty('--ty',(-sceneY*10).toFixed(3)+'px');
+    $('room').style.transform='scale(1.04) translate('+(sceneX*18).toFixed(3)+'px,'+(sceneY*12).toFixed(3)+'px)';
+  }
   const tick=Math.floor(now/(1000/12));
   if(recordMode && tick!==lastVideoTick){
     lastVideoTick=tick;
