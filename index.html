@@ -81,8 +81,8 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
 .summer-product{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #eefbea24;border-radius:20px;background:#263d32;transition:background .2s,border-color .2s}
 .summer-product:hover{border-color:#d9f5b080;background:#304a3d}
 .summer-product-visual{position:relative;overflow:hidden;min-height:0;aspect-ratio:1.8;background:radial-gradient(ellipse at 52% 48%,#eef5df,#aabfa2)}
-.summer-product:nth-child(2) .summer-product-visual{background:radial-gradient(ellipse at 52% 48%,#edf9ee,#9cbfb4)}
-.summer-product:nth-child(3) .summer-product-visual{background:radial-gradient(ellipse at 52% 48%,#fff2d1,#d7b982)}
+.summer-product:nth-child(3n+2) .summer-product-visual{background:radial-gradient(ellipse at 52% 48%,#edf9ee,#9cbfb4)}
+.summer-product:nth-child(3n) .summer-product-visual{background:radial-gradient(ellipse at 52% 48%,#fff2d1,#d7b982)}
 .summer-product-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 11px 11px #20342942);transform:scale(var(--product-scale,1));transition:transform .4s var(--out)}
 .summer-product:first-child{--product-scale:1.19}
 .summer-product:hover img{transform:scale(calc(var(--product-scale,1) * 1.06))}
@@ -193,6 +193,18 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
     <a class="summer-product" href="./products.html?device=glow">
       <span class="summer-product-visual"><img src="assets/summer-glow.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
       <div class="summer-product-copy"><h4>NOVA Glow</h4><p>Set a warm glow as the sun goes down.</p><span class="summer-product-action">View Glow in 3D</span></div>
+    </a>
+    <a class="summer-product" href="./products.html?device=climate">
+      <span class="summer-product-visual"><img src="assets/summer-climate.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <div class="summer-product-copy"><h4>NOVA Climate</h4><p>Dial in your ideal temperature on hot afternoons.</p><span class="summer-product-action">View Climate in 3D</span></div>
+    </a>
+    <a class="summer-product" href="./products.html?device=connect">
+      <span class="summer-product-visual"><img src="assets/summer-connect.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <div class="summer-product-copy"><h4>NOVA Connect</h4><p>Switch a lamp or plug-in fan on from your phone.</p><span class="summer-product-action">View Connect in 3D</span></div>
+    </a>
+    <a class="summer-product" href="./products.html?device=vision">
+      <span class="summer-product-visual"><img src="assets/summer-vision.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <div class="summer-product-copy"><h4>NOVA Vision</h4><p>Check in on your home during summer getaways.</p><span class="summer-product-action">View Vision in 3D</span></div>
     </a>
   </div>
 </section>
