@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/kitchen.webp">
-<link rel="preload" as="image" href="assets/bathroom.webp">
-<link rel="preload" as="image" href="assets/bedroom.webp">
+<link rel="icon" href="assets/nova.svg">
+<link rel="prefetch" as="image" href="assets/kitchen.webp">
+<link rel="prefetch" as="image" href="assets/bathroom.webp">
+<link rel="prefetch" as="image" href="assets/bedroom.webp">
 <style>
 :root{font-family:Manrope,system-ui,sans-serif;color:#f8fcf9;background:#243a31;--mint:#a4f1d0;--muted:#c6d2cb;--grad:linear-gradient(135deg,#e3fbb0 0%,#8ef0d6 48%,#3cc4b4 100%);--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1)}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;min-height:100svh}button,input,a{font:inherit}button{color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #d8ffd9;outline-offset:4px}button:disabled{cursor:not-allowed}h1,h2,p{margin:0}svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}button svg,a svg{flex-shrink:0}[hidden]{display:none!important}
@@ -105,6 +106,7 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
   .summer-product-visual{aspect-ratio:auto}
 }
 </style>
+<link rel="stylesheet" href="css/room-explorer.css">
 </head>
 <body>
 <div id="room" class="room" data-scene="living" aria-hidden="true"><video id="room-video" src="assets/room.mp4" poster="assets/room.webp" autoplay muted loop playsinline></video><img id="room-image" alt="" hidden><i id="sunlight" class="sunlight"></i><i class="vignette"></i><i id="dim" class="dim"></i></div>
@@ -124,7 +126,58 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
 </header>
 <main class="room-view" id="room-view" hidden>
 <h1 id="room-view-title" aria-live="polite">Living room</h1>
-<button class="studio" id="fullscreen" type="button"><span data-icon="expand"></span><span id="fullscreen-label">Full screen</span></button>
+<div id="room-view-actions" class="room-view-actions">
+  <button class="studio" id="show-room-items" type="button" aria-pressed="false" aria-controls="explore-choices" hidden>Show all items</button>
+  <button class="studio" id="fullscreen" type="button"><span data-icon="expand"></span><span id="fullscreen-label">Full screen</span></button>
+</div>
+<section id="room-explorer" class="room-explorer" aria-label="Explore room objects" hidden>
+  <div class="explore-scene">
+    <div class="explore-camera">
+      <div class="explore-source">
+        <div class="explore-art">
+          <img class="explore-photo" alt="" draggable="false">
+          <div class="explore-spill" aria-hidden="true"></div>
+        </div>
+        <svg class="explore-polygons" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="explore-vignette"></div>
+    <div class="explore-markers"></div>
+  </div>
+  <div class="explore-model" aria-hidden="true"></div>
+  <p class="explore-model-status" role="status" hidden>3D preview unavailable</p>
+  <button class="studio explore-browse" type="button" aria-controls="explore-choices" aria-expanded="false" hidden>Browse room items</button>
+  <section id="explore-choices" class="explore-choices glass" aria-labelledby="item-picker-title" hidden>
+    <div class="item-picker-top">
+      <h2 id="item-picker-title">Room items</h2>
+      <button class="item-picker-close" type="button" aria-label="Close room items" data-icon="close"></button>
+    </div>
+    <input class="item-picker-search" type="search" aria-label="Search room items" placeholder="Find an item">
+    <div class="item-picker-results"></div>
+    <p class="item-picker-empty" role="status" hidden>No items match your search.</p>
+  </section>
+  <aside id="item-panel" class="item-panel" aria-labelledby="item-name" hidden inert>
+    <button class="item-back" type="button">Back to room</button>
+    <div class="item-intro">
+      <p class="item-category"></p>
+      <h2 class="item-name" id="item-name" tabindex="-1"></h2>
+      <p class="item-price"></p>
+      <p class="item-description"></p>
+    </div>
+    <section class="item-settings" aria-labelledby="item-settings-title">
+      <h3 id="item-settings-title">Controls</h3><div class="item-controls"></div>
+    </section>
+    <section class="item-specs" aria-labelledby="item-specs-title">
+      <h3 id="item-specs-title">Demo specs</h3><dl></dl>
+    </section>
+    <details class="item-feed" hidden>
+      <summary>Demo camera view</summary>
+      <p class="item-feed-status" role="status"></p>
+      <img alt="Still photo from this NOVA room" hidden>
+    </details>
+    <a class="item-studio-link" href="./products.html" hidden>Open in Product Studio</a>
+  </aside>
+</section>
 </main>
 <div class="stage" id="dashboard-stage">
 <aside class="rail glass" aria-label="Home controls">
@@ -211,7 +264,10 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
 </div>
 <dialog id="device-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">NOVA devices</h2><form method="dialog"><button class="round" aria-label="Close panel" data-icon="close"></button></form></div><div id="dialog-body"></div></dialog>
 <div class="glass toast" id="toast" role="status"><span class="orb">✓</span><span id="toast-text"></span></div><div class="rec-cursor" id="rec-cursor" aria-hidden="true"></div>
-<script>
+<script type="module">
+import { createRoomExplorer } from "./js/room-explorer.js";
+import { ITEMS } from "./js/nova-products.js";
+
 const icons = {
   nova:'<path d="M12 2 14.4 9.6 22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/><path d="m12 8 4 4-4 4-4-4Z"/>',
   heart:'<path d="M20.8 9c0 4.2-8.8 9.7-8.8 9.7S3.2 13.2 3.2 9a4.6 4.6 0 0 1 8.8-1.9A4.6 4.6 0 0 1 20.8 9Z"/>',
@@ -259,21 +315,23 @@ const rooms = {
 for (const room of Object.values(rooms)) {
   Object.assign(room,{value:room.target,lights:true,climate:true,active:false,progress:0,min:room.type==='Oven'?50:16,max:room.type==='Oven'?250:30});
 }
-const products = [
-  ['glow','NOVA Glow','Smart LED Bulb','bulb','lighting'],
-  ['vision','NOVA Vision','Security Camera','camera','security'],
-  ['secure','NOVA Secure','Smart Door Lock','lock','security'],
-  ['connect','NOVA Connect','Wi-Fi Plug','plug','control'],
-  ['climate','NOVA Climate','Smart Thermostat','temp','climate'],
-  ['pure','NOVA Pure','Air Purifier','wind','climate'],
-  ['sense','NOVA Sense','Motion Sensor','sensor','security'],
-  ['doorview','NOVA DoorView','Video Doorbell','bell','security'],
-  ['breeze','NOVA Breeze','Smart Ceiling Fan','fan','climate'],
-  ['hub','NOVA Hub','Home Control Hub','cube','control']
-];
+const deviceIcons = {
+  glow:'bulb',vision:'camera',secure:'lock',connect:'plug',climate:'temp',
+  pure:'wind',sense:'sensor',doorview:'bell',breeze:'fan',hub:'cube'
+};
+const products = ITEMS.map(({n,t,cat}) => {
+  const key = n.slice(5).toLowerCase();
+  return [key,n,t,deviceIcons[key],cat.toLowerCase()];
+});
 let roomKey = 'living';
 let immersive = false;
 let motion = !reduced.matches;
+const explorer = createRoomExplorer($('room-explorer'), {
+  motionEnabled: () => motion && !reduced.matches,
+  iconFor: drawIcon,
+  debug: new URLSearchParams(location.search).has('hotspots')
+});
+reduced.addEventListener('change',explorer.layout);
 let toastTimer;
 let sceneAnimation;
 const state = {secure:true,sense:true,doorview:true,breeze:false,hub:true};
@@ -384,6 +442,8 @@ function showRoomView(visible) {
   document.body.classList.toggle('immersive',visible);
   $('room-view').hidden = $('dashboard-view').hidden = !visible;
   $('dashboard-stage').hidden = $('dashboard-footer').hidden = $('summer-collection').hidden = $('studio-link').hidden = visible;
+  if (visible) explorer.enter(roomKey);
+  else explorer.leave();
   activateTab(roomKey);
   syncVideoMotion();
   if (visible) {
@@ -406,10 +466,13 @@ function chooseRoom(key) {
     renderRoom();
   }
   if (!immersive) showRoomView(true);
+  else if (changed) explorer.enter(roomKey);
   if (!motion) return;
   const media = key==='living' ? $('room-video') : $('room-image');
   media.getAnimations().forEach(animation=>animation.cancel());
-  media.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});
+  if ($('room-explorer').hidden) {
+    media.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
   if (changed) $('room-view-title').animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260});
 }
 function toggleCamera() {
@@ -425,7 +488,12 @@ function toggleCamera() {
 }
 $('camera').onclick = toggleCamera;
 addEventListener('keydown',event=>{
-  if (event.key!=='Escape' || $('device-dialog').open || document.fullscreenElement) return;
+  if (event.key!=='Escape' || $('device-dialog').open) return;
+  if (explorer.close()) {
+    event.preventDefault();
+    return;
+  }
+  if (document.fullscreenElement) return;
   if (immersive) showRoomView(false);
   else if ($('camera').classList.contains('expanded')) toggleCamera();
 });
@@ -641,7 +709,7 @@ const recordMode=new URLSearchParams(location.search).has('rec');
 function syncVideoMotion() {
   for (const id of ['room-video','camera-video']) {
     const video=$(id);
-    const visible = !video.hidden && (id==='room-video' || !immersive);
+    const visible = !video.hidden && !immersive;
     if (motion && !recordMode && visible) video.play().catch(()=>{});
     else video.pause();
   }
@@ -663,7 +731,7 @@ function openSettings(climateOnly=false) {
     input.onchange=()=>setTemperature(+input.value,true);
   } else {
     $('motion-input').checked=motion;
-    $('motion-input').onchange=(event)=>{motion=event.target.checked;syncVideoMotion();};
+    $('motion-input').onchange=(event)=>{motion=event.target.checked;syncVideoMotion();explorer.layout();};
   }
   $('device-dialog').showModal();
 }
@@ -682,6 +750,7 @@ $('fullscreen').onclick = async () => {
 };
 document.addEventListener('fullscreenchange',()=>{
   const fullscreen = !!document.fullscreenElement;
+  if (!fullscreen) explorer.close();
   $('fullscreen-label').textContent = fullscreen?'Exit full screen':'Full screen';
   setIcon($('fullscreen').firstElementChild,fullscreen?'collapse':'expand');
 });
@@ -712,7 +781,7 @@ addEventListener('pointermove',event=>{
   mouseY=(event.clientY/innerHeight-.5)*2;
   if(recordMode){
     $('rec-cursor').style.transform='translate('+(event.clientX-26)+'px,'+(event.clientY-26)+'px)';
-    $('rec-cursor').classList.toggle('hot',!!event.target.closest('button,input,a,[role=slider]'));
+    $('rec-cursor').classList.toggle('hot',!!event.target.closest('button,input,a,[role=slider],.explore-polygons polygon'));
   }
 });
 addEventListener('pointerout',event=>{if(!event.relatedTarget) mouseX=mouseY=0;});
@@ -734,10 +803,11 @@ function spatialFrame(now) {
     windowStyle.setProperty('--ty',(-sceneY*10).toFixed(3)+'px');
     $('room').style.transform='scale(1.04) translate('+(sceneX*18).toFixed(3)+'px,'+(sceneY*12).toFixed(3)+'px)';
   }
+  explorer.parallax(sceneX,sceneY);
   const tick=Math.floor(now/(1000/12));
-  if(recordMode && tick!==lastVideoTick){
+  if(recordMode && !immersive && tick!==lastVideoTick){
     lastVideoTick=tick;
-    for (const id of immersive?['room-video']:['room-video','camera-video']) {
+    for (const id of ['room-video','camera-video']) {
       const video=$(id);
       if (Number.isFinite(video.duration) && !video.hidden && !video.seeking) video.currentTime=tick/12%video.duration;
     }

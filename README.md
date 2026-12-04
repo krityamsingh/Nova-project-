@@ -9,6 +9,7 @@ python3 -m http.server 4173
 Open [NOVA Home](http://localhost:4173) for the room dashboard or [NOVA Product Studio](http://localhost:4173/products.html) to explore all ten devices.
 
 - Select a room tab to enter its full-screen interior. Use **Dashboard** to return to that room's controls, or **Full screen** to hide the browser chrome where supported.
+- Click an item in any room to see its 3D preview and controls, or use **Show all items** to search fixtures, decor, furniture and placed NOVA devices. Drag the room photo to reach cropped areas. Add `?hotspots` to draw the source-image polygons.
 - Drag the thermostat dial or use its arrow keys. Drag the brightness slider to dim the background.
 - Activate a scene to adjust the lights and climate and start music.
 - Select **NOVA Hub** to try device controls or open a product in the Studio.
