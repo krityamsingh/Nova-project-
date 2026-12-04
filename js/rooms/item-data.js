@@ -89,7 +89,8 @@ const profiles = {
   shower: fixture(109, '150 cm hose', metal, flow),
   sink: fixture(249, '76 × 49 × 25 cm', ceramic, [toggle('open', 'Drain', false, 'Open', 'Closed'), range('level', 'Water level', 0, 100, 0)]),
   tub: fixture(999, '170 × 77 × 56 cm', ceramic, [
-    toggle('running', 'Fill water'), range('level', 'Fill level', 0, 100, 0), range('waterTemp', 'Water temperature', 20, 45, 38, ' °C'),
+    { ...toggle('running', 'Fill water'), onEnable: state => state.level ? {} : { level: 100 } },
+    range('level', 'Target fill level', 0, 100, 0), range('waterTemp', 'Water temperature', 20, 45, 38, ' °C'),
     { type: 'action', label: 'Drain bath', patch: { running: false, level: 0 } }
   ]),
   socket: fixture(16, '8.6 × 8.6 cm', ceramic, [toggle('power', 'Demo outlet')]),

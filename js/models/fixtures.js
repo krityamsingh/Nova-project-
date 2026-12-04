@@ -155,14 +155,14 @@ function vessel(entry) {
   return {
     root,surface:enamel,height:isTub?1.61:1.53,width:2.76,yaw:-.29,pitch:.52,center:-.15,
     update(state,visible,time,delta,reduced) {
-      const goal=state.open ? 0 : (state.running && isTub ? Math.max(state.level/100,.95) : state.level/100);
+      const goal=state.open ? 0 : state.level/100;
       const change=isTub && state.running ? 1.05 : 5.8;
       level=approach(level,goal,delta,reduced,change);
       const y=-.438+level*.57;
       const fillRadius=span*(.60+.27*level);
       pool.visible=level>.012;pool.position.y=y;pool.scale.set(fillRadius,fillRadius*depth,1);
       plug.position.y=state.open?-.44:-.454;
-      jet.visible=Boolean(isTub&&visible&&state.running&&level<.94);
+      jet.visible=Boolean(isTub&&visible&&state.running&&level<goal-.016);
       const active=visible&&isTub&&level>.03&&state.waterTemp>=36&&!reduced;
       steam(active,time*.49,(sprite,t,i)=>{
         sprite.position.set(Math.sin(i*2.4)*.8+t*.1,y+t*.6,Math.cos(i*3.3)*.29);

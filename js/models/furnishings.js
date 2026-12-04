@@ -188,6 +188,7 @@ function cabinet(entry) {
     update(state,visible,_time,delta,reduced) {
       const goal=visible&&state.open?1:0;
       open=approach(open,goal,delta,reduced);
+      if (!drawer && !shelves) this.yaw=-.39+open*.36;
       moving.forEach(node=>{
         if(drawer) node.position.z=depth*.46+open*node.userData.extension;
         else node.rotation.y=open*node.userData.side*1.58;

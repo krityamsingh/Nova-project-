@@ -42,7 +42,7 @@ function oven() {
   box(door,steel,1.31,.058,.07,0,1.04,.137);
   let angle = 0, heat = 0;
   return {
-    root, surface:steel, width:2.09,height:2.02,yaw:-.28,pitch:.16, framing:.63,
+    root, surface:steel, width:2.29,height:2.18,yaw:-.16,pitch:.19, center:-.12, framing:.73,
     update(state, visible, _time, delta, reduced) {
       const target = visible && state.open ? 1.54 : 0;
       const hot = state.power ? state.heat / 140 : 0;

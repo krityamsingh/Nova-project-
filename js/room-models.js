@@ -270,7 +270,7 @@ export function createRoomPreview(host) {
 
   const camera = new THREE.PerspectiveCamera(33, 1, .05, 25);
   let current, state, entry, finish, since;
-  let lastRotation;
+  let lastRotation, turn;
   let activation = 0;
   let progress = 0;
   let reduced = false;
@@ -304,8 +304,10 @@ export function createRoomPreview(host) {
     const elapsed = since === null || since === Infinity ? 0 : (time - since) / 1000;
     const turning = ready && entry.animation.turntable && !reduced && since !== Infinity && elapsed < 8.5;
     const sweep = entry.animation.turntable && !reduced && since !== Infinity ? Math.min(8.5, elapsed) * .25 : 0;
-    current.root.rotation.y = (state.rotation ?? 0) * Math.PI / 180 + sweep;
-    const keepDrawing = current.update(state, ready, time / 1000, delta, reduced) || turning;
+    const angle = (state.rotation ?? 0) * Math.PI / 180 + sweep;
+    turn = reduced || Math.abs(turn-angle)<.005 ? angle : turn + (angle-turn)*(1-Math.exp(-delta*9));
+    current.root.rotation.y = turn;
+    const keepDrawing = current.update(state, ready, time / 1000, delta, reduced) || turning || turn!==angle;
     const center = current.center ?? 0;
     aim.set(0, center, 0);
     const view = Math.max(current.height, current.width / camera.aspect);
@@ -347,7 +349,8 @@ export function createRoomPreview(host) {
       state = nextState;
       finish = null;
       lastRotation = state.rotation;
-      since = state.rotation ? Infinity : null;
+      turn = (state.rotation ?? 0) * Math.PI / 180;
+      since = state.rotation || state.open ? Infinity : null;
       const [color, ground, x] = roomLight[item.room];
       key.color.set(color);
       key.position.set(x,3.5,3);
@@ -364,7 +367,7 @@ export function createRoomPreview(host) {
       schedule();
     },
     update(patch) {
-      if (Object.hasOwn(patch, 'rotation')) since = Infinity;
+      if (Object.hasOwn(patch, 'rotation') || patch.open) since = Infinity;
       current?.onChange?.(state);
       schedule();
     },

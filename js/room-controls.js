@@ -47,7 +47,11 @@ function switchControl(row, control, state, set) {
   button.type = 'button';
   button.setAttribute('role', 'switch');
   button.setAttribute('aria-label', control.label);
-  button.onclick = () => set({ [control.key]: !state[control.key] });
+  button.onclick = () => {
+    const enabled = !state[control.key];
+    const extra = enabled ? control.onEnable?.(state) : null;
+    set({ ...extra, [control.key]: enabled });
+  };
   row.append(value, button);
   return () => {
     const on = state[control.key];
