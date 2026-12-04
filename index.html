@@ -600,15 +600,11 @@ renderRoom();
 activateTab(roomKey);
 syncVideoMotion();
 if(motion){
-  const room=currentRoom();
-  const value=room.value;
-  room.value=room.min;
-  renderClimate();
-  $('brightness').style.setProperty('--fill','20%');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    room.value=value;
-    if(currentRoom()===room){renderClimate();renderLighting();}
-  }));
+  for (const id of ['dial-value','dial-glow']) {
+    const path=$(id);
+    path.animate([{strokeDasharray:'0 100'},{strokeDasharray:path.style.strokeDasharray}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
+  document.querySelector('.brightness .fill').animate([{width:'20%'},{width:currentRoom().level+'%'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});
 }
 requestAnimationFrame(spatialFrame);
 </script>
