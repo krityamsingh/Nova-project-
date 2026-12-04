@@ -62,6 +62,48 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
   .immersive .tabs button{flex:1;justify-content:center;gap:0;padding-inline:6px;font-size:12px}
   .immersive .tabs button span{display:none}
 }
+.summer-jump{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #e3fbb06b;border-radius:99px;background:#19322a;color:#e3fbb0;font-size:12px;font-weight:800;text-shadow:none}
+.summer-jump:hover{background:#e3fbb0;color:#19322a}
+.summer-jump svg{width:14px;height:14px}
+.summer{margin:clamp(32px,5vw,76px) 0 24px 79px;padding:clamp(12px,2vw,22px);overflow:hidden;border:1px solid #e6ffd031;border-radius:34px;background:#182d25;color:#f6fcf2;box-shadow:0 24px 70px -30px #071912d9;scroll-margin-top:20px}
+.summer-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;min-height:370px;border:1px solid #e5fbbb30;border-radius:24px;background:#e7efcb;color:#21382b}
+.summer-copy{align-self:center;padding:clamp(24px,4.2vw,64px);position:relative;z-index:1}
+.summer-kicker{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.summer-kicker svg{width:17px;height:17px}
+.summer-copy h2{max-width:9ch;font-size:clamp(42px,5.6vw,83px);font-weight:800;line-height:.98;letter-spacing:-.067em;text-wrap:balance}
+.summer-description{max-width:31ch;margin-top:18px;font-size:clamp(15px,1.5vw,19px);line-height:1.55;color:#375242}
+.summer-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:24px;padding:0 21px;border-radius:99px;background:#20392d;color:#f4ffe7;font-size:14px;font-weight:800;transition:background .2s}
+.summer-cta:hover{background:#315543}
+.summer-cta:focus-visible{outline-color:#234232}
+.summer-hero img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:52% 48%;background:#c3cda5}
+.summer-lineup{margin:clamp(22px,3.2vw,38px) 5px 13px;font-size:clamp(23px,2.65vw,37px);font-weight:800;letter-spacing:-.055em;scroll-margin-top:20px}
+.summer-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.summer-product{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #eefbea24;border-radius:20px;background:#263d32;transition:background .2s,border-color .2s}
+.summer-product:hover{border-color:#d9f5b080;background:#304a3d}
+.summer-product-visual{position:relative;overflow:hidden;min-height:0;aspect-ratio:1.8;background:radial-gradient(ellipse at 52% 48%,#eef5df,#aabfa2)}
+.summer-product:nth-child(2) .summer-product-visual{background:radial-gradient(ellipse at 52% 48%,#edf9ee,#9cbfb4)}
+.summer-product:nth-child(3) .summer-product-visual{background:radial-gradient(ellipse at 52% 48%,#fff2d1,#d7b982)}
+.summer-product-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 11px 11px #20342942);transform:scale(var(--product-scale,1));transition:transform .4s var(--out)}
+.summer-product:first-child{--product-scale:1.19}
+.summer-product:hover img{transform:scale(calc(var(--product-scale,1) * 1.06))}
+.summer-product-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:15px 17px 17px}
+.summer-product h4{font-size:clamp(17px,2vw,25px);letter-spacing:-.035em;line-height:1.15}
+.summer-product p{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#d1dfd5}
+.summer-product-action{margin-top:auto;font-size:13px;font-weight:800;color:#dff7b6}
+@media(max-width:900px){
+  .summer{margin-left:0;border-radius:25px}
+  .summer-hero{min-height:0;grid-template-columns:1fr}
+  .summer-hero img{height:auto;aspect-ratio:1.7}
+  .summer-copy h2{max-width:13ch}
+  .summer-copy{padding:24px}
+  .summer-products{gap:8px}
+  .summer-product-copy{padding:12px}
+}
+@media(max-width:590px){
+  .summer-products{grid-template-columns:1fr}
+  .summer-product{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:116px}
+  .summer-product-visual{aspect-ratio:auto}
+}
 </style>
 </head>
 <body>
@@ -127,7 +169,33 @@ dialog{color:#f6fff8;border-radius:27px;border:1px solid #c8e9d371;background:#2
 </div></section>
 </main>
 </div>
-<footer class="foot" id="dashboard-footer"><span><i class="dot"></i>Demo home</span><span>Spatial dashboard</span></footer>
+<div class="foot" id="dashboard-footer"><span><i class="dot"></i>Demo home</span><a class="summer-jump" href="#summer-collection"><span data-icon="sun"></span>Summer Collection</a></div>
+<section class="summer" id="summer-collection" aria-labelledby="summer-label">
+  <div class="summer-hero">
+    <div class="summer-copy">
+      <p class="summer-kicker" id="summer-label"><span data-icon="sun"></span>Summer Collection</p>
+      <h2>Make room for summer.</h2>
+      <p class="summer-description">Catch a breeze, freshen the air, and give long evenings a little glow.</p>
+      <a class="summer-cta" href="#summer-lineup">Explore summer devices</a>
+    </div>
+    <img src="assets/summer-hero.webp" alt="Sunlit living room with a ceiling fan and open doors to the garden" width="1536" height="1024" loading="lazy" decoding="async">
+  </div>
+  <h3 class="summer-lineup" id="summer-lineup" tabindex="-1">Summer picks</h3>
+  <div class="summer-products">
+    <a class="summer-product" href="./products.html?device=breeze">
+      <span class="summer-product-visual"><img src="assets/summer-breeze.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <div class="summer-product-copy"><h4>NOVA Breeze</h4><p>Keep air moving with a smart ceiling fan.</p><span class="summer-product-action">View Breeze in 3D</span></div>
+    </a>
+    <a class="summer-product" href="./products.html?device=pure">
+      <span class="summer-product-visual"><img src="assets/summer-pure.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <div class="summer-product-copy"><h4>NOVA Pure</h4><p>Freshen the rooms you spend summer in.</p><span class="summer-product-action">View Pure in 3D</span></div>
+    </a>
+    <a class="summer-product" href="./products.html?device=glow">
+      <span class="summer-product-visual"><img src="assets/summer-glow.webp" width="512" height="512" alt="" loading="lazy" decoding="async"></span>
+      <div class="summer-product-copy"><h4>NOVA Glow</h4><p>Set a warm glow as the sun goes down.</p><span class="summer-product-action">View Glow in 3D</span></div>
+    </a>
+  </div>
+</section>
 </div>
 <dialog id="device-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">NOVA devices</h2><form method="dialog"><button class="round" aria-label="Close panel" data-icon="close"></button></form></div><div id="dialog-body"></div></dialog>
 <div class="glass toast" id="toast" role="status"><span class="orb">✓</span><span id="toast-text"></span></div><div class="rec-cursor" id="rec-cursor" aria-hidden="true"></div>
@@ -303,7 +371,7 @@ function showRoomView(visible) {
   immersive = visible;
   document.body.classList.toggle('immersive',visible);
   $('room-view').hidden = $('dashboard-view').hidden = !visible;
-  $('dashboard-stage').hidden = $('dashboard-footer').hidden = $('studio-link').hidden = visible;
+  $('dashboard-stage').hidden = $('dashboard-footer').hidden = $('summer-collection').hidden = $('studio-link').hidden = visible;
   activateTab(roomKey);
   syncVideoMotion();
   if (visible) {
